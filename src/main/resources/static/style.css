@@ -1,0 +1,12 @@
+body { font-family: sans-serif; font-size: 2em; max-width: 1400px; margin: 1em auto; padding: 0 1em; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; align-items: start; }
+button { border-radius: 12px; font-size: 1em; }
+input[type="datetime-local"] { font-size: 1em; }
+.session { padding: 2px 0; }
+.session.live { font-weight: bold; }
+.session.done { color: #666; }
+.day.today h3 { text-decoration: underline; }
+body:has(#reminder[open])::before { content: ""; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 9; }
+#reminder { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(100% - 2em); max-width: 420px; margin: 0; padding: 1rem; border: 1px solid #888; border-radius: 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3); z-index: 10; }
+.reminder { border-top: 1px solid #ddd; padding: 0.6em 0; }
+.reminder strong, .reminder span { display: block; }

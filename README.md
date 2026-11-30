@@ -1,2 +1,2 @@
 # MiniProject
-supercalifragilisticexpialidocious
+The check in reminder works by checking current class and its time window. If it's between 15 before the end of a class and every 5 minutes after until 5 minutes after the end of the class.
