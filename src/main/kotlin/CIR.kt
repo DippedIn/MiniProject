@@ -22,8 +22,6 @@ internal data class Reminder(val sessionId: String, val title: String, val body:
 internal data class Snapshot(
     val now: Long,
     val reminders: List<Reminder>,
-    val checkedIn: Set<String>,
-    val debug: Boolean,
 )
 
 private val sessions = listOf(
@@ -42,8 +40,6 @@ private val sessions = listOf(
 
 private val offsets = listOf(-15, -10, -5, 0, 5)
 private val timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
-private val dateFormatter = DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Locale.ENGLISH)
-private val inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm")
 private val monthFormatter = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)
 private val sessionDateFormatter = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ENGLISH)
 
@@ -82,7 +78,7 @@ internal fun tick(): Snapshot = synchronized(lock) {
     } else {
         lastTick = now
     }
-    Snapshot(now, reminders, checkedIn.toSet(), debug)
+    Snapshot(now, reminders)
 }
 
 internal fun setDebugTime(date: String?, hour: String?, minute: String?) {
@@ -256,8 +252,6 @@ private fun dayNumber(date: LocalDate): Int = date.dayOfWeek.value % 7
 private fun dayKey(ms: Long): String = localDate(ms).toString()
 private fun localDate(ms: Long): LocalDate = LocalDateTime.ofInstant(Instant.ofEpochMilli(ms), ZoneId.systemDefault()).toLocalDate()
 private fun fmtTime(ms: Long): String = LocalDateTime.ofInstant(Instant.ofEpochMilli(ms), ZoneId.systemDefault()).format(timeFormatter)
-private fun fmtDate(ms: Long): String = LocalDateTime.ofInstant(Instant.ofEpochMilli(ms), ZoneId.systemDefault()).format(dateFormatter)
-private fun inputValue(ms: Long): String = LocalDateTime.ofInstant(Instant.ofEpochMilli(ms), ZoneId.systemDefault()).format(inputFormatter)
 
 private fun escapeHtml(value: String): String = buildString(value.length) {
     for (char in value) {
