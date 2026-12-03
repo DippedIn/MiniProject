@@ -17,6 +17,13 @@ private data class ClassSession(
     val location: String,
 )
 
+private data class TimetableEntry(
+    val date: LocalDate,
+    val session: ClassSession,
+    val start: Long,
+    val end: Long,
+)
+
 internal data class Reminder(val sessionId: String, val title: String, val body: String)
 
 internal data class Snapshot(
@@ -38,12 +45,12 @@ private val sessions = listOf(
     ClassSession("thu-2", "COMP285001/LEC 2/02", 4, "14:00", "16:00", "Baines Wing SR (4.12)"),
 )
 
-private val offsets = listOf(-15, -10, -5, 0, 5)
+private val offsets = listOf(-15, -10, -5)
 private val timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
 private val monthFormatter = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)
 private val sessionDateFormatter = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ENGLISH)
 
-private val fixedNow = LocalDateTime.of(2026, 11, 30, 11, 0)
+private val fixedNow = LocalDateTime.of(2026, 11, 2, 12, 0)
     .atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
 private val lock = Any()
@@ -183,13 +190,6 @@ private fun options(count: Int, selected: Int): String =
         val sel = if (value == selected) " selected" else ""
         """<option value="$value"$sel>${"%02d".format(value)}</option>"""
     }
-
-private data class TimetableEntry(
-    val date: LocalDate,
-    val session: ClassSession,
-    val start: Long,
-    val end: Long,
-)
 
 private fun state(entry: TimetableEntry, now: Long, nextStart: Long?): String = when {
     entry.end <= now -> "previous"
