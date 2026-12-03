@@ -17,7 +17,7 @@ button { border-radius: 12px; font-size: 1em; }
 
 .session { padding: 2px 4px; border-radius: 6px; }
 .session.previous { background: #BACECD; color: #71697A; font-weight: bold; }
-.session.current { background: #B6DC85; color: #000; font-weight: bold; }
+.session.current { background: hwb(101 0% 0%); color: #000; font-weight: bold; }
 .session.next { background: #bfdbfe; color: #000; }
 
 .day.today h3 { text-decoration: underline; }

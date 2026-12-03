@@ -184,10 +184,46 @@ private fun options(count: Int, selected: Int): String =
         """<option value="$value"$sel>${"%02d".format(value)}</option>"""
     }
 
+private data class TimetableEntry(
+    val date: LocalDate,
+    val session: ClassSession,
+    val start: Long,
+    val end: Long,
+)
+
+private fun state(entry: TimetableEntry, now: Long, nextStart: Long?): String = when {
+    entry.end <= now -> "previous"
+    entry.start <= now -> "current"
+    entry.start == nextStart -> "next"
+    else -> ""
+}
+
+    
 private fun timetable(now: Long, month: String?): String {
     val today = localDate(now)
     val view = month?.let { runCatching { YearMonth.parse(it) }.getOrNull() } ?: YearMonth.from(today)
+    val entries = buildList {
+        for (day in 1..view.lengthOfMonth()) {
+            val date = view.atDay(day)
+            for (session in sessions.filter { it.day == dayNumber(date) }) {
+                add(TimetableEntry(date, session, atTime(date, session.start), atTime(date, session.end)))
+            }
+        }
+    }.sortedBy { it.start }
+    val nextStart = entries.firstOrNull { it.start > now }?.start
+
     val lines = mutableListOf<String>()
+    var shownDate: LocalDate? = null
+    for (entry in entries) {
+        if (entry.date != shownDate) {
+            shownDate = entry.date
+            val isToday = entry.date == today
+            lines += """  <h3>${entry.date.format(sessionDateFormatter)}${if (isToday) " [TODAY]" else ""}</h3>"""
+        }
+        val cls = listOf("session", state(entry, now, nextStart)).filter { it.isNotBlank() }.joinToString(" ")
+        lines += """  <div class="$cls">${entry.session.start}–${entry.session.end} ${escapeHtml(entry.session.name)} · ${escapeHtml(entry.session.location)}</div>"""
+    }
+    return lines.joinToString("\n")
     for (day in 1..view.lengthOfMonth()) {
         val date = view.atDay(day)
         val daySessions = sessions.filter { it.day == dayNumber(date) }.sortedBy { it.start }
@@ -200,6 +236,7 @@ private fun timetable(now: Long, month: String?): String {
             lines += """  <div class="$cls">${session.start}–${session.end} ${escapeHtml(session.name)} · ${escapeHtml(session.location)}</div>"""
         }
     }
+    
     return lines.joinToString("\n")
 }
 
