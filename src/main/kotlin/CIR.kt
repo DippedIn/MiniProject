@@ -69,7 +69,7 @@ internal fun tick(): Snapshot = synchronized(lock) {
             for (session in sessions) {
                 if (session.day != dayNumber(day)) continue
                 val key = "$day|${session.id}"
-                if (key in checkedIn) continue
+                if (key in checkedIn || isCheckedIn(day.toString(), session.id)) continue
                 for (offset in offsets) {
                     val at = atTime(day, session.end) + offset * 60_000L
                     if (at <= lastTick || at > now || !fired.add("$key|$offset")) continue
@@ -110,6 +110,7 @@ internal fun checkIn(sessionId: String): Unit = synchronized(lock) {
     val date = LocalDate.parse(day)
     val session = sessions.firstOrNull { it.id == sessionId && it.day == dayNumber(date) } ?: return
     checkedIn += "$day|$sessionId"
+    saveCheckIn(day, sessionId, fmtTime(nowUnsafe()))
 }
 
 private fun nowUnsafe(): Long =
