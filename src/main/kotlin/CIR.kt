@@ -132,6 +132,7 @@ internal fun page(snapshot: Snapshot, month: String? = null): String = """
     <section class="controls">
     <h2>Clock</h2>
 ${controls(snapshot.now, month)}
+${checkInButton(snapshot.now)}
     </section>
 
     <section class="timetable">
