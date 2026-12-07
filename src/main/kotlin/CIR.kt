@@ -194,6 +194,7 @@ private fun options(count: Int, selected: Int): String =
     }
 
 private fun state(entry: TimetableEntry, now: Long, nextStart: Long?): String = when {
+    isCheckedIn(entry.date.toString(), entry.session.id) -> "current_checked_in"
     entry.end <= now -> "previous"
     entry.start <= now -> "current"
     entry.start == nextStart -> "next"
