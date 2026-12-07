@@ -8,6 +8,7 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 
 fun Application.configureRouting() {
+    loadCheckIns()
     routing {
         get("/") {
             call.respondText(page(tick(), call.parameters["month"]), ContentType.Text.Html)
