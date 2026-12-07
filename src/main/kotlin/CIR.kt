@@ -258,6 +258,25 @@ $cards
 </dialog>""".trimIndent()
 }
 
+private fun currentSession(now: Long): ClassSession? {
+    val date = localDate(now)
+    return sessions.firstOrNull {
+        it.day == dayNumber(date) &&
+                atTime(date, it.start) <= now && now < atTime(date, it.end)
+    }
+}
+
+private fun checkInButton(now: Long): String {
+    val session = currentSession(now)
+        ?: return """<button type="button" class="check-in">Check In</button>"""
+
+    return """
+    <form method="post" action="/check-in">
+      <input type="hidden" name="session" value="${escapeHtml(session.id)}">
+      <button type="submit" class="check-in">Check In</button>
+    </form>""".trimIndent()
+}
+
 private fun checkInForm(sessionId: String): String = """
     <form method="post" action="/check-in">
       <input type="hidden" name="session" value="${escapeHtml(sessionId)}">
