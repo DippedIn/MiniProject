@@ -11,5 +11,5 @@ The check in reminder works by checking current class and its time window. If it
   - Red -> current class that hasn't been checked in to
   - Green -> current class that has been checked in to
   - Light blue -> next class
-- TODO
-  - An end of day reminder to trigger at 10:00 PM telling the user what classes they have missed and prompting them to use web check in
+## TODO
+- An end of day reminder to trigger at 10:00 PM telling the user what classes they have missed and prompting them to use web check in
