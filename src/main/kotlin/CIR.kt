@@ -121,23 +121,23 @@ internal fun page(snapshot: Snapshot, month: String? = null): String = """
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Check in Reminder</title>
+  <title>Check in Reminder and Timetable view</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Check in Reminder</h1>
+  <h1>UniLeeds</h1>
   <b>${fmtTime(snapshot.now)}</b>
 
   <main>
     <section class="controls">
-    <h2>Clock</h2>
+    <h2>Date <small>[debug only]</small></h2>
 ${controls(snapshot.now, month)}
 ${checkInButton(snapshot.now)}
 ${resetButton()}
     </section>
 
     <section class="timetable">
-    <h2>Timetable</h2>
+    <h2>Timetable view</h2>
 ${timetable(snapshot.now, month)}
     </section>
   </main>
