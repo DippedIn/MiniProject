@@ -27,6 +27,11 @@ fun Application.configureRouting() {
             call.respondRedirect("/")
         }
 
+        post("/reset") {
+            resetCheckIns()
+            call.respondRedirect("/")
+        }
+
         staticResources("/", "static")
     }
 }

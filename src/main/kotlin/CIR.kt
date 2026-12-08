@@ -133,6 +133,7 @@ internal fun page(snapshot: Snapshot, month: String? = null): String = """
     <h2>Clock</h2>
 ${controls(snapshot.now, month)}
 ${checkInButton(snapshot.now)}
+${resetButton()}
     </section>
 
     <section class="timetable">
@@ -284,6 +285,11 @@ private fun checkInForm(sessionId: String): String = """
     <form method="post" action="/check-in">
       <input type="hidden" name="session" value="${escapeHtml(sessionId)}">
       <button type="submit">Check in</button>
+    </form>""".trimIndent()
+
+private fun resetButton(): String = """
+    <form method="post" action="/reset">
+      <button type="submit" class="reset">Reset check ins</button>
     </form>""".trimIndent()
 
 private fun sessionState(session: ClassSession, date: LocalDate, now: Long): String {

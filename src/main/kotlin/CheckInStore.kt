@@ -30,3 +30,7 @@ internal fun saveCheckIn(date: String, sessionId: String, time: String) {
     file.writeText(Json.encodeToString(history.toList()))
 }
 internal fun history(): List<CheckIn> = history.toList()
+internal fun resetCheckIns() {
+    history.clear()
+    file.writeText(Json.encodeToString(history.toList()))
+}
