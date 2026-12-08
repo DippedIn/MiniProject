@@ -130,7 +130,7 @@ internal fun page(snapshot: Snapshot, month: String? = null): String = """
 
   <main>
     <section class="controls">
-    <h2>Date <small>[debug only]</small></h2>
+    <h2>Date/time picker <small>[debug only]</small></h2>
 ${controls(snapshot.now, month)}
 ${checkInButton(snapshot.now)}
 ${resetButton()}
@@ -138,7 +138,9 @@ ${resetButton()}
 
     <section class="timetable">
     <h2>Timetable view</h2>
-${timetable(snapshot.now, month)}
+    <div class="scroll-box">
+    ${timetable(snapshot.now, month)}
+    </div>
     </section>
   </main>
 
@@ -213,7 +215,7 @@ private fun timetable(now: Long, month: String?): String {
                 add(TimetableEntry(date, session, atTime(date, session.start), atTime(date, session.end)))
             }
         }
-    }.sortedBy { it.start }
+    }.filter { it.date >= today }.sortedBy { it.start }
     val nextStart = entries.firstOrNull { it.start > now }?.start
 
     val lines = mutableListOf<String>()

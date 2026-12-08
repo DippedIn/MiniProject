@@ -27,3 +27,6 @@ body:has(#reminder[open])::before { content: ""; position: fixed; inset: 0; back
 #reminder { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(100% - 2em); max-width: 420px; margin: 0; padding: 1rem; border: 1px solid #888; border-radius: 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3); z-index: 10; }
 .reminder { border-top: 1px solid #a9a8a8; padding: 0.6em 0; }
 .reminder strong, .reminder span { display: block; }
+
+.timetable { min-width: 0; }
+.scroll-box { width: 100%; max-width: 800px; height: 550px; overflow: auto; overflow-y: scroll; -webkit-overflow-scrolling: touch; }
