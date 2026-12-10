@@ -13,3 +13,7 @@ The check in reminder works by checking current class and its time window. If it
   - Light blue -> next class
 ## TODO
 - An end of day reminder to trigger at 10:00 PM telling the user what classes they have missed and prompting them to use web check in
+
+
+# How to run it
+From the root of the project, run `./gradlew run`
