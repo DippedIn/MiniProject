@@ -24,5 +24,11 @@ At the end of each day, at 10:00 PM, the student will receive a notification tel
 From the root of the project, run `./gradlew run` 
 Then head to `127.0.0.1:8080` or `localhost:8080` to see it running
 
+The app without checking in
 ![Picture of the app running.](app_image.png)
-Demo of the app
+
+The app showing a notification to check in 15 minutes before the end of the current class
+![Check in notification](image.png)
+
+The app after checkin in to a class
+![Checked in to current class](image-1.png)
