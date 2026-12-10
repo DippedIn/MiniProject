@@ -25,3 +25,4 @@ From the root of the project, run `./gradlew run`
 Then head to `127.0.0.1:8080` or `localhost:8080` to see it running
 
 ![Picture of the app running.](app_image.png)
+Demo of the app
