@@ -3,7 +3,7 @@ This mini project aims to reimagine the check in feature of the UniLeeds app in 
 
 The app will mark a current class in red color telling the student "this class has not been checked in to yet", if they never check in, they will recieve a notification 15, 10, 5 minutes before the end of the class, until they check in. Once checked in, the current class will turn green and after the end of the class, the class will turn grey. Upcoming classes will be colored light blue.
 
-At the end of each day, at 10:00 PM, the student will receive a notification telling them to use the web check in form, if and only if, they missed a class.
+At the end of each day, at 20:00 PM, the student will receive a notification telling them to use the web check in form, if and only if, they missed a class.
 
 # Features so far
 - A notification to remind the student to check in every 15, 10, 5 minutes before the end of a class.
@@ -15,10 +15,10 @@ At the end of each day, at 10:00 PM, the student will receive a notification tel
   - Red -> current class that hasn't been checked in to
   - Green -> current class that has been checked in to
   - Light blue -> next class
-
-## TODO
-- An end of day reminder to trigger at 10:00 PM telling the user what classes they have missed and prompting them to use web check in
-
+- An end of day reminder to trigger at 20:00 telling the user what classes they have missed and prompting them to use the web check in
+  - Lists each class missed with its start and end time
+  - Guides user to online check in form if not already checked in
+  - If student has checked into every class, no reminder is shown
 
 # How to run it
 From the root of the project, run `./gradlew run` 

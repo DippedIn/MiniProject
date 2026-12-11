@@ -24,7 +24,7 @@ private data class TimetableEntry(
     val end: Long,
 )
 
-internal data class Reminder(val sessionId: String, val title: String, val body: String)
+internal data class Reminder(val sessionId: String?, val title: String, val body: String)
 
 internal data class Snapshot(
     val now: Long,
@@ -80,6 +80,7 @@ internal fun tick(): Snapshot = synchronized(lock) {
                     )
                 }
             }
+            endOfDayReminder(day, lastTick, now)?.let { reminders += it }
         }
         lastTick = now
     } else {
@@ -249,11 +250,12 @@ private fun timetable(now: Long, month: String?): String {
 private fun dialog(reminders: List<Reminder>): String {
     if (reminders.isEmpty()) return ""
     val cards = reminders.joinToString("\n") { item ->
+        val action = item.sessionId?.let { checkInForm(it) } ?: webCheckInLink()
         """
     <div class="reminder">
       <strong>${escapeHtml(item.title)}</strong>
       <span>${escapeHtml(item.body)}</span>
-${checkInForm(item.sessionId)}
+$action
     </div>""".trimIndent()
     }
     return """
@@ -263,6 +265,9 @@ $cards
   <form method="dialog"><button type="submit">Close</button></form>
 </dialog>""".trimIndent()
 }
+
+private fun webCheckInLink(): String =
+    """<a href="$WEB_CHECK_IN_URL" target="_blank" rel="noopener">Use web check in</a>"""
 
 private fun currentSession(now: Long): ClassSession? {
     val date = localDate(now)
@@ -309,6 +314,26 @@ private fun atTime(day: LocalDate, hhmm: String): Long {
     return day.atTime(hour, minute).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
 }
 
+private const val END_OF_DAY = "20:00"
+private const val WEB_CHECK_IN_URL = "https://students.leeds.ac.uk/attendance-absences/doc/check-into-teaching-session"
+
+private fun endOfDayReminder(day: LocalDate, from: Long, to: Long): Reminder? {
+    val at = atTime(day, END_OF_DAY)
+    if (at <= from || at > to || !fired.add("$day|eod")) return null
+
+    val missed = sessions
+        .filter { it.day == dayNumber(day) && atTime(day, it.end) <= at }
+        .filter { "$day|${it.id}" !in checkedIn && !isCheckedIn(day.toString(), it.id) }
+        .sortedBy { it.start }
+    if (missed.isEmpty()) return null
+
+    val noun = if (missed.size == 1) "class" else "classes"
+    return Reminder(
+        sessionId = null,
+        title = "You didn't check into ${missed.size} $noun today",
+        body = missed.joinToString("\n") { "${it.start}–${it.end} ${it.name}" },
+    )
+}
 private fun describeOffset(offset: Int): String = when {
     offset < 0 -> "ends in ${-offset} minutes"
     offset == 0 -> "has just ended"
